@@ -11,7 +11,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={isDark ? 'Light theme' : 'Dark theme'}
-      className="relative grid size-10 place-items-center overflow-hidden rounded-full border border-line bg-surface text-ink/80 backdrop-blur transition hover:border-line-strong hover:text-ink"
+      className="relative grid size-10 place-items-center overflow-hidden rounded-full border border-line bg-surface-2 text-ink/80 transition hover:border-cool/50 hover:text-cool"
     >
       <Sun
         aria-hidden

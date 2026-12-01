@@ -12,6 +12,7 @@ export default function Contact() {
   return (
     <Section
       id="contact"
+      index="06 // Contact"
       title="Let's talk"
       intro="I'm looking for a 6-month full-time internship from December 2026 to May 2027 in AI/ML, Data Science, Data Engineering or SDE roles."
     >
@@ -31,14 +32,14 @@ function ContactCard() {
   ];
 
   return (
-    <div className="glass self-start rounded-2xl p-2 lg:col-span-5">
+    <div className="bento-card self-start rounded-2xl p-2 lg:col-span-5">
       <div className="flex items-center gap-3 rounded-xl p-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent to-cool text-white shadow-[0_8px_22px_-8px_var(--glow-indigo)]">
           <Mail className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-muted">Email</p>
-          <a href={`mailto:${profile.email}`} className="block break-all font-semibold transition hover:text-accent">
+          <p className="font-mono text-[0.7rem] uppercase tracking-wider text-cool">Email</p>
+          <a href={`mailto:${profile.email}`} className="block break-all font-semibold transition hover:text-cool">
             {profile.email}
           </a>
         </div>
@@ -53,23 +54,23 @@ function ContactCard() {
               {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
               className="group flex items-center gap-3 rounded-xl p-4 transition hover:bg-surface-2"
             >
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-surface-2 text-ink/80">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-surface-2 text-ink/80 transition group-hover:border-cool/40 group-hover:text-cool">
                 <Icon className="size-5" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-xs text-muted">{label}</span>
+                <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-muted">{label}</span>
                 <span className="block truncate font-medium">{value}</span>
               </span>
-              <ArrowUpRight className="size-4 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden />
+              <ArrowUpRight className="size-4 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cool" aria-hidden />
             </a>
           </li>
         ))}
       </ul>
 
-      <div className="m-2 mt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-2 p-4">
+      <div className="m-2 mt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface-2 p-4">
         <p className="text-sm text-muted">Prefer the one-page version?</p>
         <a href={profile.resumeUrl} download="Santhosh_Resume.pdf" className={btn('secondary', 'sm')}>
-          <Download className="size-4" aria-hidden />
+          <Download className="size-4 text-cool" aria-hidden />
           Download Resume
         </a>
       </div>
@@ -106,14 +107,17 @@ function ContactForm() {
   };
 
   const field =
-    'mt-2 block w-full rounded-xl border bg-bg/60 px-4 py-3 text-base text-ink placeholder:text-muted/70 transition focus:outline-none focus:ring-2 focus:ring-cool/40';
-  const border = (name) => (errors[name] ? 'border-accent' : 'border-line-strong focus:border-cool');
+    'mt-2 block w-full rounded-xl border bg-bg-soft/75 px-4 py-3 text-base text-ink placeholder:text-muted/65 transition focus:outline-none focus:ring-2 focus:ring-cool/35';
+  const border = (name) => (errors[name] ? 'border-rose-500 dark:border-rose-400' : 'border-line-strong focus:border-cool');
 
   return (
-    <form noValidate onSubmit={onSubmit} className="glass rounded-2xl p-6 sm:p-8 lg:col-span-7" aria-labelledby="cf-title">
-      <h3 id="cf-title" className="text-lg font-semibold tracking-tight">
-        Send a message
-      </h3>
+    <form noValidate onSubmit={onSubmit} className="bento-card rounded-2xl p-6 sm:p-8 lg:col-span-7" aria-labelledby="cf-title">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="cf-title" className="text-xl font-semibold tracking-tight">
+          Send a message
+        </h3>
+        <span className="font-mono text-xs text-cool">mailto://direct</span>
+      </div>
       <p className="mt-1 text-sm text-muted">This opens your email app with the message filled in.</p>
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -131,7 +135,7 @@ function ContactForm() {
             aria-describedby={errors.name ? 'cf-name-error' : undefined}
             className={`${field} ${border('name')}`}
           />
-          {errors.name && <p id="cf-name-error" className="mt-1.5 text-sm text-accent">{errors.name}</p>}
+          {errors.name && <p id="cf-name-error" className="mt-1.5 text-sm text-rose-600 dark:text-rose-400">{errors.name}</p>}
         </div>
         <div>
           <label htmlFor="cf-email" className="text-sm font-medium">
@@ -149,7 +153,7 @@ function ContactForm() {
             aria-describedby={errors.email ? 'cf-email-error' : undefined}
             className={`${field} ${border('email')}`}
           />
-          {errors.email && <p id="cf-email-error" className="mt-1.5 text-sm text-accent">{errors.email}</p>}
+          {errors.email && <p id="cf-email-error" className="mt-1.5 text-sm text-rose-600 dark:text-rose-400">{errors.email}</p>}
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="cf-message" className="text-sm font-medium">
@@ -166,7 +170,7 @@ function ContactForm() {
             aria-describedby={errors.message ? 'cf-message-error' : undefined}
             className={`${field} ${border('message')} resize-y`}
           />
-          {errors.message && <p id="cf-message-error" className="mt-1.5 text-sm text-accent">{errors.message}</p>}
+          {errors.message && <p id="cf-message-error" className="mt-1.5 text-sm text-rose-600 dark:text-rose-400">{errors.message}</p>}
         </div>
       </div>
 
@@ -175,7 +179,7 @@ function ContactForm() {
           <Send className="size-4" aria-hidden />
           Open email draft
         </button>
-        <p className="text-sm text-muted">Goes to {profile.email}</p>
+        <p className="font-mono text-xs text-muted">Goes to {profile.email}</p>
       </div>
     </form>
   );

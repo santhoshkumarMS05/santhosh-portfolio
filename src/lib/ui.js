@@ -4,9 +4,9 @@ const base =
 
 const variants = {
   primary:
-    'bg-accent text-accent-ink shadow-[0_10px_30px_-12px_var(--accent)] hover:brightness-110',
+    'bg-gradient-to-r from-accent to-cool text-white shadow-[0_12px_30px_-10px_var(--glow-indigo)] hover:brightness-110 hover:shadow-[0_16px_34px_-10px_var(--glow-cyan)]',
   secondary:
-    'border border-line-strong bg-surface text-ink backdrop-blur-xl hover:border-ink/40 hover:bg-surface-2',
+    'border border-line-strong bg-surface text-ink backdrop-blur-xl hover:border-cool/50 hover:bg-surface-elevated',
   ghost: 'text-muted hover:bg-surface-2 hover:text-ink',
 };
 
@@ -22,4 +22,7 @@ export const btn = (variant = 'primary', size = 'md', extra = '') =>
     .join(' ');
 
 export const pill =
-  'inline-flex items-center rounded-md border border-line bg-surface-2 px-2.5 py-1 text-[0.8125rem] font-medium leading-5 text-ink/85';
+  'inline-flex items-center rounded-md border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.76rem] font-medium leading-5 text-ink/85 transition-colors';
+
+export const eyebrow =
+  'inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1 font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-cool';

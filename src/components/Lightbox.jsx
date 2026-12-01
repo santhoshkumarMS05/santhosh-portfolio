@@ -105,9 +105,9 @@ export default function Lightbox({ title, images, startIndex = 0, onClose }) {
     >
       <div className="flex h-16 shrink-0 items-center gap-4 border-b border-line px-4 sm:px-6">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold sm:text-base">{title}</p>
+          <p className="truncate font-display text-sm font-semibold sm:text-base">{title}</p>
           {count > 1 && (
-            <p className="text-xs text-muted">
+            <p className="font-mono text-xs text-cool">
               Image {index + 1} of {count}
             </p>
           )}
@@ -117,7 +117,7 @@ export default function Lightbox({ title, images, startIndex = 0, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close gallery"
-          className="ml-auto grid size-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-line-strong"
+          className="ml-auto grid size-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-cool/60 hover:text-cool"
         >
           <X className="size-[18px]" aria-hidden />
         </button>
@@ -182,7 +182,7 @@ export default function Lightbox({ title, images, startIndex = 0, onClose }) {
                 aria-label={`Show image ${i + 1}: ${img.caption || ''}`}
                 aria-current={i === index ? 'true' : undefined}
                 className={`h-12 w-16 overflow-hidden rounded-lg border-2 transition sm:h-14 sm:w-20 ${
-                  i === index ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'
+                  i === index ? 'border-cool ring-2 ring-cool/30' : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
                 <SafeImage name={img.name} ext={img.ext} alt="" fit="cover" className="h-full w-full" />

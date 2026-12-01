@@ -28,7 +28,7 @@ export function ToastProvider({ children }) {
             key={toast.id}
             className="glass flex items-center gap-2.5 rounded-full py-2.5 pl-2.5 pr-4 text-sm font-medium shadow-xl shadow-black/20 motion-safe:animate-toast"
           >
-            <span className="grid size-6 place-items-center rounded-full bg-accent text-accent-ink">
+            <span className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-accent to-cool text-white">
               <Check className="size-3.5" strokeWidth={3} aria-hidden />
             </span>
             {toast.message}

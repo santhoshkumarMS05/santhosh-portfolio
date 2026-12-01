@@ -32,16 +32,16 @@ export default function CopyEmailButton({ email, variant = 'button', buttonStyle
         type="button"
         onClick={onCopy}
         aria-label={copied ? 'Email copied' : 'Copy email address'}
-        className={`grid size-10 shrink-0 place-items-center rounded-full border border-line text-muted transition hover:border-line-strong hover:text-ink ${className}`}
+        className={`grid size-10 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-muted transition hover:border-cool/50 hover:text-cool ${className}`}
       >
-        <Icon className={`size-4 ${copied ? 'text-accent' : ''}`} aria-hidden />
+        <Icon className={`size-4 ${copied ? 'text-cool' : ''}`} aria-hidden />
       </button>
     );
   }
 
   return (
     <button type="button" onClick={onCopy} className={btn(buttonStyle, size, className)}>
-      <Icon className={`size-4 ${copied ? 'text-accent' : ''}`} aria-hidden />
+      <Icon className={`size-4 ${copied ? 'text-cool' : ''}`} aria-hidden />
       {copied ? 'Copied' : 'Copy email'}
     </button>
   );

@@ -8,7 +8,7 @@
       name="description"
       content="Portfolio of Santhosh Kumar M S, Integrated M.Sc. Data Science student at Thiagarajar College of Engineering building AI/ML, computer vision and full-stack systems."
     />
-    <meta name="theme-color" content="#0b0f14" />
+    <meta name="theme-color" content="#06080f" />
     <meta property="og:title" content="Santhosh Kumar M S | AI/ML Engineer & Data Scientist" />
     <meta property="og:description" content="AI/ML, computer vision, LLM and full-stack projects by Santhosh Kumar M S." />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <!-- Apply the saved theme before first paint (defaults to dark) so there is no flash. -->
@@ -30,6 +30,8 @@
         var root = document.documentElement;
         root.classList.toggle('dark', dark);
         root.style.colorScheme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#06080f' : '#f8fafd');
       })();
     </script>
   </head>
