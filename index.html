@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santhosh Kumar M S | AI/ML Engineer &amp; Data Scientist</title>
+    <meta
+      name="description"
+      content="Portfolio of Santhosh Kumar M S, Integrated M.Sc. Data Science student at Thiagarajar College of Engineering building AI/ML, computer vision and full-stack systems."
+    />
+    <meta name="theme-color" content="#0b0f14" />
+    <meta property="og:title" content="Santhosh Kumar M S | AI/ML Engineer & Data Scientist" />
+    <meta property="og:description" content="AI/ML, computer vision, LLM and full-stack projects by Santhosh Kumar M S." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Apply the saved theme before first paint (defaults to dark) so there is no flash. -->
+    <script>
+      (function () {
+        var dark = true;
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
+        } catch (e) {}
+        var root = document.documentElement;
+        root.classList.toggle('dark', dark);
+        root.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
